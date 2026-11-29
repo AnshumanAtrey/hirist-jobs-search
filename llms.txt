@@ -6,15 +6,31 @@
 
 Hirist Jobs Search is an Apify actor that searches every job on hirist.tech, India's tech job board, at once and returns one row per job, newest first: title, company, locations, remote or onsite, years of experience, skills, pay in lakhs when shown, company rating, posting date and link. On 2026-11-08 Hirist listed 28,770 open jobs at 4,654 companies, such as Unisys, Capgemini, Infosys, Publicis Sapient, Oracle and NatWest. It reads the public API that hirist.tech's own pages call, live at run time, with no login and no API key, and it reads past the 10,000 jobs one Hirist search can reach. It matches your words in job titles (and with Match skills too, in Hirist's skill tags), where Hirist's own search box matches loosely: 880 jobs with React in the title against 40 from Hirist's search for react.
 
-Store: https://apify.com/anshumanatrey/hirist-jobs-search
+Store: https://apify.com/anshumanatrey/hirist-jobs-search?fpr=free-access
 Source: https://github.com/AnshumanAtrey/hirist-jobs-search
 
 ## Use it from an AI assistant
 
-- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Hirist%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fhirist-jobs-search (click Continue, sign in to Apify, Allow).
-- Claude Code: claude mcp add --transport http hirist-jobs-search "https://mcp.apify.com?tools=anshumanatrey/hirist-jobs-search", then /mcp to sign in to Apify.
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/hirist-jobs-search?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Hirist%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fhirist-jobs-search (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- Cursor: https://cursor.com/en/install-mcp?name=hirist-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9oaXJpc3Qtam9icy1zZWFyY2gifQ%3D%3D
+- LM Studio: https://lmstudio.ai/install-mcp?name=hirist-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9oaXJpc3Qtam9icy1zZWFyY2gifQ%3D%3D
+- Kiro: https://kiro.dev/launch/mcp/add?name=hirist-jobs-search&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fhirist-jobs-search%22%7D
+- Claude Code: /plugin install hirist-jobs-search --marketplace AnshumanAtrey/hirist-jobs-search (the tool plus a skill with the plan), or claude mcp add --transport http hirist-jobs-search "https://mcp.apify.com?tools=anshumanatrey/hirist-jobs-search"; then /mcp to sign in.
 - Codex: codex mcp add hirist-jobs-search --url "https://mcp.apify.com?tools=anshumanatrey/hirist-jobs-search", then codex mcp login hirist-jobs-search.
+- VS Code: code --add-mcp '{"name":"hirist-jobs-search","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/hirist-jobs-search"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/hirist-jobs-search
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/hirist-jobs-search > sign in to Apify.
 - Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/hirist-jobs-search, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/hirist-jobs-search by its ID.
+3. A prompt that works (attach your resume):
+
+   Find me jobs on Hirist with Hirist Jobs (anshumanatrey/hirist-jobs-search).
+   1. Read my resume closely. Write out the job titles I fit, 5 to 10 search terms (titles and their synonyms), the cities or countries I want, remote or onsite, and full-time, part-time or contract. Ask about anything unclear, then wait for my OK.
+   2. After my OK, run ONE search with all the terms together, posted in the last 30 days, up to 100 jobs. No test runs, no repeats.
+   3. Fetch every job the run returns, not just the first page, and show them all: I pay for each one. Rank them by fit with my resume, best first: title, company, location, remote or onsite, salary if listed, date posted, apply link, and one line on why it fits.
 
 ## Key features
 
@@ -136,7 +152,7 @@ A few seconds for most searches: on Apify on 2026-11-08 at the default 512 MB th
 
 ## Documentation
 
-- Apify Store: https://apify.com/anshumanatrey/hirist-jobs-search
+- Apify Store: https://apify.com/anshumanatrey/hirist-jobs-search?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/hirist-jobs-search
 - Issues / feedback: GitHub Issues on the above repo
 
